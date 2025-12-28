@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Event 🎉</title>
+
+<style>
+:root{
+  --bg1:#6dd5ed;
+  --bg2:#2193b0;
+  --panel:#ffffff;
+  --accent:#ffb703;
+  --text:#333;
+
+  --ff-bg:#0b0f1a;
+  --ff-neon:#00ffe1;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',system-ui,sans-serif;
+}
+
+body{
+  background:linear-gradient(180deg,var(--bg1),var(--bg2));
+  min-height:100vh;
+  overflow:hidden;
+}
+
+/* ===== SCREEN ===== */
+.screen{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transition:.6s ease;
+}
+.hidden{
+  opacity:0;
+  pointer-events:none;
+  transform:scale(.95);
+}
+
+/* ===== PANEL ===== */
+.panel{
+  width:90%;
+  max-width:420px;
+  background:var(--panel);
+  border-radius:24px;
+  padding:24px;
+  box-shadow:0 30px 80px rgba(0,0,0,.25);
+  animation:pop .6s ease;
+}
+@keyframes pop{
+  from{opacity:0;transform:scale(.85)}
+  to{opacity:1;transform:scale(1)}
+}
+
+h2,h3{text-align:center;color:#222}
+p{
+  margin-top:12px;
+  text-align:center;
+  color:#555;
+  line-height:1.6;
+}
+
+/* ===== BUTTON ===== */
+.btn{
+  margin-top:20px;
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:16px;
+  font-size:16px;
+  font-weight:700;
+  background:linear-gradient(135deg,var(--accent),#ffd166);
+  cursor:pointer;
+  transition:.3s;
+}
+.btn:hover{transform:translateY(-2px)}
+
+/* ===== ENVELOPE ===== */
+.envelope{
+  width:260px;height:180px;
+  background:#fff;
+  border-radius:0 0 18px 18px;
+  position:relative;
+  cursor:pointer;
+  box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+.envelope::before{
+  content:"";
+  position:absolute;
+  top:-90px;left:0;
+  width:100%;height:90px;
+  background:#f1f1f1;
+  clip-path:polygon(0 100%,50% 0,100% 100%);
+}
+.letter{
+  position:absolute;
+  inset:20px;
+  background:#fff;
+  border-radius:14px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:48px;
+  animation:float 2.5s infinite ease-in-out;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+/* ===== ACHIEVEMENT ===== */
+.ach{
+  margin-top:12px;
+  padding:14px;
+  border-radius:14px;
+  background:#f3f7fb;
+  border-left:6px solid var(--accent);
+}
+
+/* ===== GIFT ===== */
+.gift-layout{
+  display:flex;
+  gap:14px;
+  margin-top:16px;
+}
+.character{
+  flex:1;
+  background:linear-gradient(160deg,#ff9a9e,#fad0c4);
+  border-radius:18px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:64px;
+}
+.gift-box{
+  flex:1;
+  background:#f3f7fb;
+  border-radius:18px;
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.gift{
+  font-size:56px;
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+}
+
+/* ===== FF EVENT ===== */
+.ff{
+  background:linear-gradient(160deg,var(--ff-bg),#000);
+  color:#fff;
+  box-shadow:0 0 50px rgba(0,255,225,.35);
+}
+.ff h3{color:var(--ff-neon)}
+.ff .gift{
+  filter:drop-shadow(0 0 12px var(--ff-neon));
+}
+
+/* ===== CHOICE ===== */
+.choice{
+  display:flex;
+  gap:12px;
+  margin-top:20px;
+}
+.choice button{
+  flex:1;
+  padding:12px;
+  border:none;
+  border-radius:14px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+/* ===== FIREWORK ===== */
+canvas{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="screen" id="s1">
+  <div>
+    <div class="envelope" onclick="go(2)">
+      <div class="letter">🎂</div>
+    </div>
+    <p style="color:#fff;margin-top:10px;text-align:center">Tap suratnya</p>
+  </div>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen hidden" id="s2">
+  <div class="panel">
+    <h2>🎉 Selamat Ulang Tahun 🎉</h2>
+    <p>
+      Selamat ulang tahun ke <b>16</b> 🎂<br>
+      Semoga sehat, panjang umur,<br>
+      dan makin pinter tiap hari.
+    </p>
+    <button class="btn" onclick="go(3)">Next</button>
+  </div>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen hidden" id="s3">
+  <div class="panel">
+    <h3>Pencapaianmu ✨</h3>
+    <div class="ach">🏫 SMK Negeri 1 Rembang</div>
+    <div class="ach">🔧 Jurusan TKR</div>
+    <div class="ach">🔥 Gak nyerah sejauh ini</div>
+    <button class="btn" onclick="go(4)">Next</button>
+  </div>
+</div>
+
+<!-- SCREEN 4 FF -->
+<div class="screen hidden" id="s4">
+  <div class="panel ff">
+    <h3>Event Hadiah 🎮</h3>
+    <div class="gift">🎁</div>
+    <button class="btn" onclick="go(5)">Ambil Hadiah</button>
+  </div>
+</div>
+
+<!-- SCREEN 5 -->
+<div class="screen hidden" id="s5">
+  <div class="panel">
+    <p>Hadiahnya di kolong kasur 😹</p>
+    <p><b>Gimana, ada gak?</b></p>
+    <div class="choice">
+      <button onclick="prank()">Gak ada</button>
+      <button onclick="prank()">Tidak ada</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 6 -->
+<div class="screen hidden" id="s6">
+  <div class="panel">
+    <h3>hehe…</h3>
+    <p>
+      Maaf ya 😅<br>
+      Hadiahnya belum sempat ku siapin.<br><br>
+      Tapi semoga ini cukup bikin senyum.<br>
+      Kamu berharga, dan jalanmu masih panjang.<br><br>
+      🎂 Selamat ulang tahun ke-16
+    </p>
+  </div>
+</div>
+
+<canvas id="fw"></canvas>
+
+<script>
+function go(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.add('hidden'));
+  document.getElementById('s'+n).classList.remove('hidden');
+  if(n===6) startFireworks();
+}
+
+function prank(){
+  document.querySelector('#s5 .panel').innerHTML="<p>Bentar ya… 😹</p>";
+  setTimeout(()=>go(6),1000);
+}
+
+/* FIREWORK */
+const c=document.getElementById("fw"),ctx=c.getContext("2d");
+let ps=[];
+function resize(){c.width=innerWidth;c.height=innerHeight}
+resize();addEventListener("resize",resize);
+
+function boom(){
+  const x=Math.random()*c.width,y=Math.random()*c.height/2;
+  for(let i=0;i<45;i++){
+    ps.push({
+      x,y,
+      a:Math.random()*Math.PI*2,
+      s:Math.random()*4+1,
+      l:70,
+      c:`hsl(${Math.random()*360},100%,60%)`
+    });
+  }
+}
+function draw(){
+  ctx.clearRect(0,0,c.width,c.height);
+  ps.forEach((p,i)=>{
+    p.x+=Math.cos(p.a)*p.s;
+    p.y+=Math.sin(p.a)*p.s;
+    p.l--;
+    ctx.fillStyle=p.c;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,2.5,0,Math.PI*2);
+    ctx.fill();
+    if(p.l<=0) ps.splice(i,1);
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+function startFireworks(){
+  setInterval(boom,800);
+}
+</script>
+
+</body>
+</html>
